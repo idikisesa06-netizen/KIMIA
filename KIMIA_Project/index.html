@@ -1,0 +1,244 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>KIMIA — Pour une Kinshasa en paix</title>
+<style>
+:root{--navy:#101b35;--blue:#1e3a68;--red:#e53945;--red2:#ffedf0;--ink:#172033;--muted:#68748a;--bg:#f3f6fb;--white:#fff;--line:#e6eaf1;--green:#16845b;--orange:#e58a21;--shadow:0 12px 32px rgba(18,35,67,.09)}
+*{box-sizing:border-box}body{margin:0;background:var(--bg);font-family:Inter,ui-sans-serif,system-ui,-apple-system,Segoe UI,Roboto,Arial;color:var(--ink)}
+button,input,textarea,select{font:inherit}button{cursor:pointer;border:0}
+.topbar{background:var(--navy);color:white;padding:15px max(20px,calc((100% - 1160px)/2));display:flex;align-items:center;justify-content:space-between;gap:14px;position:sticky;top:0;z-index:5}
+.brand{display:flex;align-items:center;gap:11px;font-weight:850;letter-spacing:.7px}.logo{width:39px;height:39px;border-radius:13px;background:var(--red);display:grid;place-items:center;font-size:20px;box-shadow:0 5px 16px #e5394550}.brand small{display:block;font-size:10px;font-weight:500;letter-spacing:.2px;color:#cbd5e8}
+.nav{display:flex;gap:8px;flex-wrap:wrap}.nav button{background:transparent;color:#dce5f5;padding:10px 13px;border-radius:10px;font-size:13px}.nav button.active,.nav button:hover{background:#263957;color:white}
+main{max-width:1160px;margin:28px auto;padding:0 20px 50px}.view{display:none}.view.active{display:block}
+.hero{display:grid;grid-template-columns:1.1fr .9fr;gap:22px;align-items:stretch}.panel{background:white;border:1px solid var(--line);border-radius:22px;box-shadow:var(--shadow);padding:25px}
+.eyebrow{font-size:11px;font-weight:800;color:var(--red);letter-spacing:1.4px;text-transform:uppercase}.hero h1{font-size:clamp(28px,4vw,43px);line-height:1.08;margin:10px 0}.hero p{color:var(--muted);line-height:1.6;max-width:540px}
+.location{display:flex;align-items:center;gap:9px;background:#f6f8fc;border:1px solid var(--line);padding:11px 13px;border-radius:12px;font-size:13px;margin:19px 0}.dot{width:9px;height:9px;background:var(--green);border-radius:50%}
+.sos-area{display:flex;flex-direction:column;align-items:center;justify-content:center;text-align:center;background:linear-gradient(145deg,#fff,#fff5f6);min-height:350px}
+.sos{width:190px;height:190px;border-radius:50%;background:radial-gradient(circle at 35% 28%,#ff6b73,var(--red) 58%,#bd1e2c);color:white;font-weight:900;font-size:30px;letter-spacing:1px;border:9px solid #ffe1e4;box-shadow:0 12px 0 #c52b37,0 22px 35px #e5394540;transition:.15s}
+.sos:active{transform:translateY(7px);box-shadow:0 5px 0 #c52b37,0 12px 20px #e5394540}
+.sos-sub{font-size:13px;color:var(--muted);margin-top:25px}
+.quick{display:grid;grid-template-columns:repeat(3,1fr);gap:13px;margin-top:20px}.quick button{background:white;border:1px solid var(--line);border-radius:16px;padding:17px;text-align:left;box-shadow:0 5px 18px #15264a08}.quick b{display:block;margin:8px 0 4px}.quick span{font-size:12px;color:var(--muted)}.qicon{font-size:22px}
+.section-head{display:flex;justify-content:space-between;align-items:end;gap:15px;margin:5px 0 20px}.section-head h2{margin:4px 0;font-size:27px}.section-head p{color:var(--muted);margin:0;font-size:14px}
+.btn{padding:11px 15px;border-radius:11px;background:var(--navy);color:white;font-weight:700;font-size:13px}.btn.red{background:var(--red)}.btn.light{background:#f0f3f8;color:var(--ink)}.btn.green{background:var(--green)}
+.grid2{display:grid;grid-template-columns:1fr 1fr;gap:18px}.field{margin:13px 0}.field label{display:block;font-size:12px;font-weight:750;margin-bottom:7px}.field input,.field textarea,.field select{width:100%;border:1px solid #dfe5ef;border-radius:11px;padding:12px;background:white;outline:none}.field textarea{min-height:90px;resize:vertical}.field input:focus,.field textarea:focus,.field select:focus{border-color:#6486c3;box-shadow:0 0 0 3px #6486c322}
+.danger-grid{display:grid;grid-template-columns:repeat(5,1fr);gap:9px}.danger{padding:13px 7px;border:1px solid var(--line);background:#fff;border-radius:13px;text-align:center;font-size:12px}.danger .emoji{font-size:23px;display:block;margin-bottom:7px}.danger.selected{border:2px solid var(--red);background:var(--red2)}
+.mapbox{height:340px;border-radius:17px;background:#e8eef5;position:relative;overflow:hidden;border:1px solid var(--line);background-image:linear-gradient(35deg,transparent 48%,#fff 49%,#fff 51%,transparent 52%),linear-gradient(120deg,transparent 46%,#fff 47%,#fff 49%,transparent 50%);background-size:130px 110px,170px 150px}
+.maplabel{position:absolute;background:white;border-radius:9px;padding:7px 10px;font-size:11px;box-shadow:0 3px 12px #15264a20}.zone{position:absolute;border-radius:50%;opacity:.24}.zone.red{background:#ed424b;width:145px;height:145px;left:18%;top:24%}.zone.orange{background:#f2a13a;width:170px;height:170px;right:16%;top:30%}.zone.green{background:#29a879;width:120px;height:120px;left:54%;bottom:4%}.mapnote{position:absolute;bottom:12px;left:12px;background:#fff;padding:10px 13px;border-radius:10px;font-size:11px;color:var(--muted)}
+.stats{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-bottom:17px}.stat{background:white;border:1px solid var(--line);border-radius:15px;padding:16px}.stat small{color:var(--muted)}.stat strong{display:block;font-size:27px;margin-top:5px}
+.tablewrap{overflow:auto;background:white;border:1px solid var(--line);border-radius:15px}table{border-collapse:collapse;width:100%;min-width:650px}th,td{text-align:left;padding:13px 15px;border-bottom:1px solid var(--line);font-size:12px}th{background:#f8f9fc;color:var(--muted);font-size:11px;text-transform:uppercase;letter-spacing:.5px}.status{display:inline-block;padding:5px 8px;border-radius:20px;background:#fff3df;color:#a7650b;font-weight:750;font-size:10px}.status.ok{background:#e7f7ef;color:#13764f}.status.new{background:#ffebed;color:#c52b37}
+.cardlist{display:grid;gap:10px}.alert-card{border:1px solid var(--line);border-radius:14px;padding:15px;background:white}.alert-card h3{font-size:14px;margin:0 0 7px}.alert-card p{font-size:12px;color:var(--muted);margin:5px 0}
+.notice{padding:13px 15px;border-radius:12px;background:#fff8e9;color:#80551b;font-size:12px;line-height:1.5;margin-top:14px}
+.toast{position:fixed;bottom:20px;left:50%;transform:translateX(-50%);background:#13213d;color:white;padding:13px 18px;border-radius:12px;box-shadow:var(--shadow);z-index:20;display:none;font-size:13px;max-width:90%;text-align:center}
+.modal{position:fixed;inset:0;background:#0c1730a8;display:none;place-items:center;padding:18px;z-index:15}.modal.show{display:grid}.modalbox{background:white;border-radius:20px;padding:24px;max-width:490px;width:100%;box-shadow:var(--shadow)}.modalbox h2{margin-top:0}.modal-actions{display:flex;gap:9px;justify-content:flex-end;margin-top:18px}
+.discreet body{background:#f4f5f7}.discreet .sos-area{background:#f8f9fa}.discreet .sos{width:125px;height:125px;font-size:17px;box-shadow:none;border:4px solid #e5e7eb;background:#697386}
+footer{text-align:center;color:#8993a5;font-size:11px;padding:25px}
+@media(max-width:760px){.topbar{align-items:flex-start;flex-direction:column}.nav{width:100%}.nav button{padding:8px 10px}.hero,.grid2{grid-template-columns:1fr}.quick{grid-template-columns:1fr}.danger-grid{grid-template-columns:repeat(2,1fr)}.stats{grid-template-columns:repeat(2,1fr)}main{margin-top:18px}.sos-area{min-height:300px}.panel{padding:19px}}
+
+/* Ajustements responsive complémentaires */
+.nav{overflow-x:auto;flex-wrap:nowrap;max-width:100%;scrollbar-width:thin}
+.nav button{white-space:nowrap;flex:0 0 auto}
+button,.btn,select{min-height:42px}
+@media(max-width:760px){
+  .topbar{padding:13px 14px;gap:10px}
+  .brand{font-size:15px}
+  .nav{padding-bottom:3px}
+  .nav button{font-size:12px}
+  main{padding-left:13px;padding-right:13px}
+  .hero{gap:13px}
+  .panel{border-radius:17px;padding:17px}
+  .hero h1{font-size:32px}
+  .location{align-items:flex-start;flex-wrap:wrap}
+  .location button{margin-left:0!important;width:100%}
+  .sos{width:160px;height:160px;font-size:26px}
+  .quick{gap:9px}
+  .quick button{padding:14px}
+  .section-head{align-items:flex-start;flex-direction:column}
+  .section-head h2{font-size:24px}
+  .mapbox{height:280px}
+  .maplabel{font-size:10px;max-width:145px}
+  .mapnote{right:10px;font-size:10px}
+  .stats{gap:8px}
+  .stat{padding:12px}
+  .stat strong{font-size:23px}
+  .danger-grid{grid-template-columns:repeat(2,minmax(0,1fr))}
+  .modalbox{padding:18px}
+  .modal-actions{flex-wrap:wrap}
+  .modal-actions button{flex:1}
+  .tablewrap{border-radius:12px}
+  footer{padding:20px 8px}
+}
+@media(max-width:380px){
+  .hero h1{font-size:28px}
+  .sos{width:145px;height:145px;font-size:23px}
+  .danger{font-size:11px}
+  .stats{grid-template-columns:repeat(2,minmax(0,1fr))}
+}
+
+
+#connectionStatus{padding:7px 10px;border:1px solid #ffffff25;border-radius:20px}
+@media(max-width:760px){#connectionStatus{align-self:flex-start;font-size:10px}.topbar{gap:8px}}
+</style>
+</head>
+<body>
+<header class="topbar">
+  <div class="brand"><div class="logo">✚</div><div>KIMIA<small>POUR UNE KINSHASA EN PAIX</small></div></div>
+  <div id="connectionStatus" style="font-size:11px;color:#cbd5e8;white-space:nowrap">● Connexion au serveur…</div><nav class="nav">
+    <button class="active" data-view="home">Accueil</button>
+    <button data-view="map">Carte KIMIA</button>
+    <button data-view="report">Signaler</button>
+    <button data-view="dashboard">Centre de coordination</button>
+  </nav>
+</header>
+<main>
+<section id="home" class="view active">
+ <div class="hero">
+  <div class="panel">
+   <div class="eyebrow">Sécurité citoyenne • Démonstration</div>
+   <h1>Votre sécurité,<br>notre priorité.</h1>
+   <p>KIMIA facilite la transmission des alertes et rapproche les citoyens des services de secours à Kinshasa.</p>
+   <div class="location"><span class="dot"></span><span id="locationText">Localisation non encore récupérée</span><button class="btn light" style="margin-left:auto" onclick="getLocation()">Ma position</button></div>
+   <div style="display:flex;gap:9px;flex-wrap:wrap"><button class="btn light" onclick="showView('map')">Voir la carte</button><button class="btn light" onclick="showView('report')">Faire un signalement</button></div>
+   <div class="notice">Démo connectée : les alertes envoyées depuis le téléphone apparaissent sur le PC via le même réseau Wi-Fi. Aucun service de police réel n'est contacté.</div>
+  </div>
+  <div class="panel sos-area">
+   <div class="eyebrow">Besoin d'aide immédiate ?</div>
+   <button class="sos" onclick="openSOS()">SOS<br>KIMIA</button>
+   <div class="sos-sub">Appuyez pour préparer une alerte d'urgence</div>
+  </div>
+ </div>
+ <div class="quick">
+  <button onclick="showView('map')"><span class="qicon">🗺️</span><b>Carte KIMIA</b><span>Consulter les zones de vigilance</span></button>
+  <button onclick="showView('report')"><span class="qicon">📝</span><b>Signalement</b><span>Signaler un incident avec discrétion</span></button>
+  <button onclick="toggleDiscreet()"><span class="qicon">◐</span><b id="discreetLabel">Mode discret</b><span>Réduire les éléments visuels</span></button>
+ </div>
+</section>
+
+<section id="map" class="view">
+ <div class="section-head"><div><div class="eyebrow">Vigilance citoyenne</div><h2>Carte KIMIA</h2><p>Visualisation illustrative des zones de vigilance à Kinshasa.</p></div><button class="btn light" onclick="showToast('Carte de démonstration : zones fictives.')">À propos des données</button></div>
+ <div class="panel">
+  <div class="mapbox">
+   <div class="zone red"></div><div class="zone orange"></div><div class="zone green"></div>
+   <div class="maplabel" style="left:18%;top:17%">● Zone de vigilance élevée</div>
+   <div class="maplabel" style="right:10%;top:24%">● Vigilance intermédiaire</div>
+   <div class="maplabel" style="left:49%;bottom:20%">● Peu de signalements</div>
+   <div class="mapnote">Carte schématique de Kinshasa — données fictives pour la démonstration.</div>
+  </div>
+  <div style="display:flex;gap:18px;flex-wrap:wrap;margin-top:15px;font-size:12px"><span>🔴 Vigilance élevée</span><span>🟠 Vigilance intermédiaire</span><span>🟢 Peu de signalements vérifiés</span></div>
+  <div class="notice">Les couleurs ne représentent pas le niveau réel de sécurité d'un quartier. En production, elles seront calculées à partir de signalements datés, vérifiés et agrégés, sans exposer les victimes.</div>
+ </div>
+</section>
+
+<section id="report" class="view">
+ <div class="section-head"><div><div class="eyebrow">Contribution citoyenne</div><h2>Signaler un incident</h2><p>Partagez une information utile en protégeant votre identité.</p></div></div>
+ <div class="grid2">
+  <div class="panel">
+   <form id="reportForm">
+    <div class="field"><label>Type d'incident</label><select id="reportType"><option>Vol / Agression</option><option>Accident</option><option>Enlèvement / Disparition</option><option>Incendie</option><option>Urgence médicale</option><option>Autre</option></select></div>
+    <div class="field"><label>Commune / quartier</label><input id="reportArea" placeholder="Ex. : Ngaliema, Binza" required></div>
+    <div class="field"><label>Description (facultative)</label><textarea id="reportDesc" placeholder="Décrivez brièvement ce que vous avez observé..."></textarea></div>
+    <label style="font-size:13px;display:flex;gap:9px;align-items:center"><input id="anonymous" type="checkbox" checked> Envoyer comme signalement anonyme</label>
+    <div style="margin-top:18px"><button class="btn red" type="submit">Envoyer le signalement</button></div>
+   </form>
+  </div>
+  <div class="panel"><h3 style="margin-top:0">Votre confidentialité</h3><p style="color:var(--muted);font-size:13px;line-height:1.6">Dans cette démonstration, le signalement est stocké localement dans le navigateur. Le prototype ne publie pas votre nom. Une version réelle devra appliquer des règles strictes de protection, d'accès et de conservation des données.</p><div class="notice">Un signalement anonyme ne doit pas être confondu avec une urgence SOS. En cas de danger immédiat, utilisez le bouton SOS et contactez directement les services d'urgence connus.</div></div>
+ </div>
+</section>
+
+<section id="dashboard" class="view">
+ <div class="section-head"><div><div class="eyebrow">Accès démonstration</div><h2>Centre de coordination</h2><p>Vue de suivi des alertes reçues par le prototype.</p></div><button class="btn light" onclick="renderDashboard()">Actualiser</button></div>
+ <div class="stats">
+  <div class="stat"><small>Total des alertes</small><strong id="totalCount">0</strong></div>
+  <div class="stat"><small>En attente</small><strong id="pendingCount">0</strong></div>
+  <div class="stat"><small>Prises en charge</small><strong id="takenCount">0</strong></div>
+  <div class="stat"><small>Clôturées</small><strong id="closedCount">0</strong></div>
+ </div>
+ <div class="tablewrap"><table><thead><tr><th>Référence</th><th>Type</th><th>Lieu / position</th><th>Heure</th><th>Statut</th><th>Action de démo</th></tr></thead><tbody id="alertsTable"><tr><td colspan="6" style="text-align:center;color:#7b8799">Aucune alerte pour le moment. Lancez une alerte SOS de démonstration.</td></tr></tbody></table></div>
+ <div class="notice">Tableau de bord de démonstration connecté au serveur local du PC. Il ne constitue pas un canal officiel de la police et ne déclenche aucune intervention réelle.</div>
+</section>
+<footer>KIMIA • Prototype web de démonstration • Demotech / Hackathon • Kinshasa, RDC</footer>
+</main>
+
+<div class="modal" id="sosModal">
+ <div class="modalbox">
+  <div class="eyebrow">Nouvelle alerte d'urgence</div><h2>Que se passe-t-il ?</h2>
+  <p style="font-size:13px;color:var(--muted)">Choisissez le type de danger. Pour la démonstration, une alerte fictive sera créée.</p>
+  <div class="danger-grid" id="dangerGrid">
+   <button class="danger selected" data-type="Vol / Agression"><span class="emoji">🚨</span>Vol / Agression</button>
+   <button class="danger" data-type="Accident"><span class="emoji">🚗</span>Accident</button>
+   <button class="danger" data-type="Enlèvement / Disparition"><span class="emoji">🆘</span>Enlèvement</button>
+   <button class="danger" data-type="Incendie"><span class="emoji">🔥</span>Incendie</button>
+   <button class="danger" data-type="Urgence médicale"><span class="emoji">➕</span>Urgence médicale</button>
+  </div>
+  <div class="field"><label>Commune / quartier (si GPS indisponible)</label><input id="sosArea" placeholder="Ex. : Kintambo, Gombe..."></div>
+  <div class="modal-actions"><button class="btn light" onclick="closeSOS()">Annuler</button><button class="btn red" onclick="sendSOS()">Créer l'alerte de démo</button></div>
+ </div>
+</div>
+<div class="toast" id="toast"></div>
+<script>
+let selectedType="Vol / Agression", currentPosition=null;
+const $=id=>document.getElementById(id);
+function showView(id){document.querySelectorAll('.view').forEach(v=>v.classList.remove('active'));$(id).classList.add('active');document.querySelectorAll('.nav button').forEach(b=>b.classList.toggle('active',b.dataset.view===id));if(id==='dashboard')renderDashboard();}
+document.querySelectorAll('.nav button').forEach(b=>b.addEventListener('click',()=>showView(b.dataset.view)));
+function showToast(msg){const t=$('toast');t.textContent=msg;t.style.display='block';clearTimeout(window.toastTimer);window.toastTimer=setTimeout(()=>t.style.display='none',3300)}
+function openSOS(){$('sosModal').classList.add('show')}
+function closeSOS(){$('sosModal').classList.remove('show')}
+document.querySelectorAll('.danger').forEach(b=>b.addEventListener('click',()=>{document.querySelectorAll('.danger').forEach(x=>x.classList.remove('selected'));b.classList.add('selected');selectedType=b.dataset.type}));
+function getLocation(){if(!navigator.geolocation){showToast("La géolocalisation n'est pas disponible sur ce navigateur.");return}showToast("Demande d'autorisation de localisation...");navigator.geolocation.getCurrentPosition(pos=>{currentPosition={lat:pos.coords.latitude,lon:pos.coords.longitude,accuracy:Math.round(pos.coords.accuracy)};$('locationText').textContent=`Position obtenue • ±${currentPosition.accuracy} m`;$('sosArea').value=$('sosArea').value||"Position GPS disponible";showToast("Position GPS récupérée.");},()=>showToast("Position indisponible. Saisissez votre quartier manuellement."),{enableHighAccuracy:true,timeout:10000});}
+
+let cachedAlerts=[];
+async function api(path, options={}) {
+  const response=await fetch(path,{headers:{'Content-Type':'application/json'},...options});
+  if(!response.ok) throw new Error('Erreur serveur '+response.status);
+  return response.json();
+}
+async function loadAlerts(){
+  try{
+    cachedAlerts=await api('/api/alerts');
+    $('connectionStatus').textContent='● PC connecté au serveur';
+    $('connectionStatus').style.color='#a8f0c9';
+    renderDashboard();
+  }catch(e){
+    $('connectionStatus').textContent='● Serveur non joignable';
+    $('connectionStatus').style.color='#ffb5b9';
+  }
+}
+function readAlerts(){return cachedAlerts}
+function makeId(){return 'KM-'+Date.now().toString().slice(-8)}
+async function createAlert(a){
+  try{await api('/api/alerts',{method:'POST',body:JSON.stringify(a)});await loadAlerts();return true}
+  catch(e){showToast('Impossible de joindre le PC. Vérifiez le Wi-Fi et l’adresse du serveur.');return false}
+}
+async function sendSOS(){
+ const a={id:makeId(),type:selectedType,area:$('sosArea').value||'Lieu non précisé',lat:currentPosition?.lat||null,lon:currentPosition?.lon||null,accuracy:currentPosition?.accuracy||null,time:new Date().toISOString(),status:'En attente'};
+ if(await createAlert(a)){closeSOS();showToast('Alerte transmise au PC : '+a.id);showView('dashboard');}
+}
+$('reportForm').addEventListener('submit',async e=>{
+ e.preventDefault();
+ const a={id:makeId(),type:'Signalement : '+$('reportType').value,area:$('reportArea').value,description:$('reportDesc').value,anonymous:$('anonymous').checked,time:new Date().toISOString(),status:'En attente'};
+ if(await createAlert(a)){e.target.reset();showToast('Signalement transmis au PC.');showView('dashboard');}
+});
+function fmt(d){return new Date(d).toLocaleString('fr-FR',{dateStyle:'short',timeStyle:'short'})}
+function renderDashboard(){
+ const a=readAlerts();
+ $('totalCount').textContent=a.length;
+ $('pendingCount').textContent=a.filter(x=>x.status==='En attente').length;
+ $('takenCount').textContent=a.filter(x=>x.status==='Prise en charge').length;
+ $('closedCount').textContent=a.filter(x=>x.status==='Clôturée').length;
+ $('alertsTable').innerHTML=a.length?a.map(x=>`<tr><td><b>${escapeHtml(x.id)}</b></td><td>${escapeHtml(x.type)}</td><td>${escapeHtml(x.area)}${x.lat?`<br><small>${x.lat.toFixed(5)}, ${x.lon.toFixed(5)}</small>`:''}</td><td>${fmt(x.time)}</td><td><span class="status ${x.status==='Prise en charge'?'ok':x.status==='Clôturée'?'':'new'}">${x.status}</span></td><td><select aria-label="Changer le statut" onchange="changeStatus('${x.id}',this.value)"><option ${x.status==='En attente'?'selected':''}>En attente</option><option ${x.status==='Prise en charge'?'selected':''}>Prise en charge</option><option ${x.status==='Clôturée'?'selected':''}>Clôturée</option></select></td></tr>`).join(''):'<tr><td colspan="6" style="text-align:center;color:#7b8799">Aucune alerte pour le moment. Déclenchez une alerte depuis votre téléphone.</td></tr>';
+}
+async function changeStatus(id,status){
+ try{await api('/api/alerts/'+encodeURIComponent(id),{method:'PATCH',body:JSON.stringify({status})});await loadAlerts();showToast('Statut mis à jour sur le serveur.')}
+ catch(e){showToast('Mise à jour impossible : serveur non joignable.')}
+}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+loadAlerts();
+setInterval(loadAlerts,2000);
+showToast('Statut de démonstration mis à jour.')}}
+function escapeHtml(s){return String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]))}
+function toggleDiscreet(){document.body.classList.toggle('discreet');$('discreetLabel').textContent=document.body.classList.contains('discreet')?'Désactiver mode discret':'Mode discret';showToast(document.body.classList.contains('discreet')?'Mode discret activé (démo).':'Mode discret désactivé.')}
+renderDashboard();
+</script>
+</body>
+</html>

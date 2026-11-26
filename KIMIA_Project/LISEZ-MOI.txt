@@ -1,0 +1,52 @@
+KIMIA — Démonstration connectée PC + téléphone
+================================================
+
+COMMENT ÇA MARCHE
+Le PC héberge le serveur KIMIA. Le téléphone ouvre l'application dans
+Chrome via le même réseau Wi-Fi. Les alertes SOS et signalements envoyés
+depuis le téléphone sont enregistrés sur le PC et apparaissent dans son
+tableau de bord après environ 2 secondes.
+
+PRÉREQUIS
+- PC Windows avec Python 3.
+- Téléphone Android avec Chrome.
+- PC et téléphone sur le même Wi-Fi.
+  Astuce : activez le point d'accès mobile du téléphone, puis connectez
+  le PC à ce point d'accès. Les deux appareils seront sur le même réseau.
+
+ÉTAPES
+1. Décompressez le ZIP dans un dossier.
+2. Double-cliquez sur DEMARRER_KIMIA.bat.
+3. Si Windows demande l'autorisation du pare-feu, autorisez Python sur
+   les réseaux privés.
+4. La fenêtre affiche :
+   PC : http://localhost:8000
+   Téléphone : http://ADRESSE_IP_DU_PC:8000
+5. Sur le PC, ouvrez http://localhost:8000 dans Chrome.
+6. Sur le téléphone, ouvrez l'adresse IP affichée par la fenêtre noire.
+7. Sur le PC, cliquez sur « Centre de coordination ».
+8. Sur le téléphone, appuyez sur « SOS KIMIA », choisissez un danger
+   et appuyez sur « Créer l'alerte de démo ».
+9. L'alerte doit apparaître automatiquement sur le PC en 2 secondes
+   environ. Le PC peut aussi modifier le statut de l'alerte.
+
+SI ÇA NE MARCHE PAS
+- Gardez la fenêtre noire du serveur ouverte.
+- Vérifiez que les deux appareils sont sur le même Wi-Fi.
+- Autorisez Python dans le pare-feu Windows pour les réseaux privés.
+- Vérifiez que l'adresse IP saisie sur le téléphone est exactement celle
+  affichée dans la fenêtre du serveur.
+- Relancez le fichier .bat si vous changez de réseau.
+
+LIMITES IMPORTANTES
+- Les alertes sont enregistrées dans alerts.json.
+- Le prototype ne contacte aucun commissariat, police, pompier ou service
+  médical réel.
+- Le serveur local n'a pas de connexion sécurisée ni d'authentification :
+  utilisez-le uniquement sur un réseau privé de confiance et arrêtez-le
+  après la démonstration.
+- Sur une adresse HTTP locale ouverte depuis le téléphone, Chrome peut
+  bloquer la géolocalisation. Si cela arrive, saisissez le quartier dans
+  le champ prévu. Le SOS reste démontrable sans GPS.
+- Cette version fonctionne sans Internet si le réseau Wi-Fi local entre
+  le téléphone et le PC reste actif.
